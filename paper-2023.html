@@ -127,14 +127,40 @@
             border-radius: 8px; margin-top: 0.5rem;
         }
 
-        /* Custom Table */
+        /* Custom Table & Mobile Wrapper */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin: 1.5rem 0;
+            padding-bottom: 0.5rem;
+        }
         table {
-            width: 100%; border-collapse: collapse; margin: 1.5rem 0; background-color: #fff;
+            width: 100%; min-width: 600px; border-collapse: collapse; background-color: #fff;
             border: 4px solid var(--ink-black); border-radius: 10px; overflow: hidden; box-shadow: 5px 5px 0px var(--ink-black);
         }
         th, td { padding: 1rem; text-align: left; border: 3px solid var(--ink-black); }
         th { background-color: var(--retro-green); color: #fff; font-family: 'Bangers', cursive; font-size: 1.4rem; letter-spacing: 1px; }
         td { font-weight: 600; }
+
+        /* Mobile Responsiveness Rules */
+        @media (max-width: 768px) {
+            body { padding: 1.5rem 1rem; }
+            header { padding: 2rem 1rem; margin-bottom: 3rem; border-width: 4px; box-shadow: 8px 8px 0px var(--ink-black); }
+            header h1 { font-size: 2.8rem; }
+            header p { font-size: 1.1rem; }
+            .card { padding: 1.5rem; margin-bottom: 2.5rem; border-width: 4px; box-shadow: 6px 6px 0px var(--ink-black); }
+            .card::before { width: 40px; height: 18px; top: -10px; left: 15px; }
+            .card-title { font-size: 1.8rem; margin-bottom: 1.5rem; }
+            .question-group { padding: 1rem; border-width: 2px; }
+            .question-header { flex-direction: column; gap: 0.8rem; }
+            .marks { align-self: flex-start; transform: rotate(0deg); }
+            .answer-box { padding: 1rem; font-size: 1rem; }
+            .search-guide { padding: 1.5rem 1rem; }
+            .search-query { font-size: 1rem; word-break: break-all; }
+            .image-context { padding: 0.8rem; }
+            .image-caption { font-size: 1rem; }
+        }
     </style>
 </head>
 <body>
@@ -413,27 +439,29 @@
                 <span>(C) Discuss the differences between Marker-based and Markerless AR.</span>
                 <span class="marks">[8 Marks]</span>
             </div>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Feature</th>
-                        <th>Marker-Based AR</th>
-                        <th>Markerless AR</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>Trigger Mechanism</strong></td>
-                        <td>Requires a predefined visual cue (e.g., a barcode or printed image catalog) to initiate 3D rendering.</td>
-                        <td>Relies on device sensors, gyroscopes, and environmental scanning (SLAM) to place objects.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Use Case Example</strong></td>
-                        <td>Scanning an IKEA printed brochure to see a small 3D chair model pop up on the paper.</td>
-                        <td>Using the IKEA Place app to drop a life-sized virtual sofa directly onto an empty physical floor.</td>
-                    </tr>
-                </tbody>
-            </table>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Marker-Based AR</th>
+                            <th>Markerless AR</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Trigger Mechanism</strong></td>
+                            <td>Requires a predefined visual cue (e.g., a barcode or printed image catalog) to initiate 3D rendering.</td>
+                            <td>Relies on device sensors, gyroscopes, and environmental scanning (SLAM) to place objects.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Use Case Example</strong></td>
+                            <td>Scanning an IKEA printed brochure to see a small 3D chair model pop up on the paper.</td>
+                            <td>Using the IKEA Place app to drop a life-sized virtual sofa directly onto an empty physical floor.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
 
         <div class="question-group">
