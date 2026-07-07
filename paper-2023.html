@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BITM 3223 - VR 2023/2024 Schema!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fbf5e9; 
+            --ink-black: #111;   
+            --retro-red: #e63946;
+            --retro-blue: #457b9d;
+            --retro-yellow: #f4a261;
+            --retro-green: #2a9d8f;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: radial-gradient(var(--ink-black) 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: var(--ink-black);
+            font-family: 'Fredoka', sans-serif;
+            line-height: 1.6;
+            padding: 3rem 1.5rem;
+        }
+
+        .container { max-width: 1000px; margin: 0 auto; }
+
+        /* Hero Header */
+        header {
+            text-align: center;
+            margin-bottom: 4rem;
+            background-color: #fff;
+            border: 6px solid var(--ink-black);
+            border-radius: 30px;
+            padding: 3rem 2rem;
+            box-shadow: 12px 12px 0px var(--ink-black);
+            transform: rotate(-2deg);
+            transition: transform 0.3s ease;
+        }
+        header:hover { transform: rotate(0deg) scale(1.02); }
+        header h1 {
+            font-family: 'Bangers', cursive;
+            font-size: 4.5rem;
+            letter-spacing: 2px;
+            color: var(--retro-red);
+            text-shadow: 4px 4px 0px var(--ink-black);
+            margin-bottom: 0.5rem;
+            line-height: 1.1;
+        }
+        header p { font-size: 1.4rem; font-weight: 700; color: var(--retro-blue); text-transform: uppercase; }
+
+        /* Question Cards */
+        .card {
+            background-color: #fff;
+            border: 5px solid var(--ink-black);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 3.5rem;
+            box-shadow: 10px 10px 0px var(--ink-black);
+            position: relative;
+        }
+        .card::before {
+            content: ''; position: absolute; top: -15px; left: 20px; width: 60px; height: 25px;
+            background-color: var(--retro-yellow); border: 3px solid var(--ink-black); transform: rotate(-10deg);
+        }
+        .card-title {
+            font-family: 'Bangers', cursive; font-size: 2.5rem; color: var(--ink-black);
+            margin-bottom: 2rem; border-bottom: 4px dashed var(--ink-black); padding-bottom: 1rem; letter-spacing: 1px;
+        }
+
+        /* Sub-questions */
+        .question-group {
+            margin-bottom: 2.5rem; background-color: #f8f9fa; border: 3px solid var(--ink-black);
+            border-radius: 15px; padding: 1.5rem; box-shadow: 5px 5px 0px rgba(17, 17, 17, 0.2);
+        }
+        .question-header {
+            font-size: 1.2rem; font-weight: 700; display: flex; justify-content: space-between;
+            align-items: flex-start; gap: 1rem; margin-bottom: 1rem;
+        }
+        .marks {
+            background-color: var(--retro-red); color: #fff; padding: 0.3rem 0.8rem;
+            border: 3px solid var(--ink-black); border-radius: 10px; font-weight: 900;
+            box-shadow: 3px 3px 0px var(--ink-black); white-space: nowrap; transform: rotate(3deg);
+        }
+
+        /* Answers */
+        .answer-box {
+            font-size: 1.05rem; font-weight: 600; background-color: #fff; padding: 1.5rem;
+            border: 3px solid var(--ink-black); border-radius: 10px; margin-bottom: 1rem;
+        }
+        .answer-box ul { margin-left: 1.5rem; margin-top: 0.5rem; }
+        .answer-box li { margin-bottom: 0.5rem; }
+        .answer-box strong { color: var(--retro-red); font-weight: 900; }
+
+        /* Highlighted Keywords */
+        .keyword-tag {
+            display: inline-block; background-color: var(--retro-yellow); color: var(--ink-black);
+            padding: 0.5rem 1rem; border: 3px solid var(--ink-black); border-radius: 10px;
+            font-weight: 800; font-size: 0.9rem; box-shadow: 3px 3px 0px var(--ink-black); text-transform: uppercase;
+        }
+
+        /* Image & Placeholder Guides */
+        .image-context {
+            background-color: #fff; border: 4px solid var(--ink-black); border-radius: 12px;
+            padding: 1rem; margin-bottom: 1.5rem; box-shadow: 5px 5px 0px var(--ink-black);
+        }
+        .image-caption {
+            font-weight: 700; font-size: 1.1rem; color: var(--retro-blue);
+            text-align: center; margin-bottom: 1rem; border-bottom: 2px dashed var(--ink-black); padding-bottom: 0.5rem;
+        }
+        .actual-image {
+            width: 100%; max-width: 600px; border: 4px solid var(--ink-black); border-radius: 10px;
+            margin: 0 auto; display: block;
+        }
+        .search-guide {
+            background-color: #e5e7eb; color: var(--ink-black); border: 4px dashed var(--retro-red);
+            border-radius: 12px; padding: 2rem; margin: 1rem auto; text-align: center; max-width: 600px;
+        }
+        .search-guide p { font-weight: 700; font-size: 1.1rem; margin-bottom: 0.5rem; }
+        .search-query {
+            display: inline-block; background-color: #fff; color: var(--retro-red); font-family: monospace;
+            font-size: 1.2rem; font-weight: bold; padding: 0.5rem 1rem; border: 3px solid var(--ink-black);
+            border-radius: 8px; margin-top: 0.5rem;
+        }
+
+        /* Custom Table */
+        table {
+            width: 100%; border-collapse: collapse; margin: 1.5rem 0; background-color: #fff;
+            border: 4px solid var(--ink-black); border-radius: 10px; overflow: hidden; box-shadow: 5px 5px 0px var(--ink-black);
+        }
+        th, td { padding: 1rem; text-align: left; border: 3px solid var(--ink-black); }
+        th { background-color: var(--retro-green); color: #fff; font-family: 'Bangers', cursive; font-size: 1.4rem; letter-spacing: 1px; }
+        td { font-weight: 600; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Virtual Reality<br>Technology</h1>
+        <p>BITM 3223 • Past Year Schema (2023/2024)</p>
+    </header>
+
+    <div class="card">
+        <h2 class="card-title">Question 1: VR Table Tennis</h2>
+        
+        <div class="image-context">
+            <div class="image-caption">Rajah 1: Pemain memakai set kepala VR bermain pingpong maya</div>
+            <img src="images/q1_table_tennis.jpg" alt="Rajah 1 Pingpong Maya" class="actual-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div class="search-guide" style="display:none;">
+                <p>📸 SLOT GAMBAR SOALAN</p>
+                <p>Sila crop gambar Rajah 1 dari soalan Past Year dan namakan fail sebagai:</p>
+                <span class="search-query">q1_table_tennis.jpg</span>
+            </div>
+        </div>
+
+        <div class="question-group">
+            <div class="question-header">
+                <span>(A) Define what is Virtual Reality (VR).</span>
+                <span class="marks">[3 Marks]</span>
+            </div>
+            <div class="answer-box">
+                Virtual Reality (VR) is a <strong>high-end user-computer interface</strong> that involves <strong>real-time simulation</strong> and interactions through <strong>multiple sensorial channels</strong> (such as visual, auditory, tactile, smell, and taste) to provide the user with a strong feeling of presence.
+            </div>
+            <div class="keyword-tag">⭐ Keywords: High-end interface, Real-time simulation, Multiple sensorial channels</div>
+        </div>
+
+        <div class="question-group">
+            <div class="question-header">
+                <span>(B) Classify the type of virtual reality system for the virtual table tennis. Provide justification.</span>
+                <span class="marks">[5 Marks]</span>
+            </div>
+            <div class="answer-box">
+                <strong>Classification:</strong> Full Immersive VR (Head-coupled).<br><br>
+                <strong>Justifications (Based on Qualitative Performance):</strong>
+                <ul>
+                    <li><strong>High scale of perception:</strong> The player uses a Head-Mounted Display (HMD) that isolates them from the real world.</li>
+                    <li><strong>Sense of Immersion:</strong> The system provides a high field of regard and immersion as visual output reacts instantly to the player's head movements.</li>
+                    <li><strong>Interactive I/O:</strong> Utilizes specialized physical consoles (rackets) to track 6-DOF hand movements accurately.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="question-group">
+            <div class="question-header">
+                <span>(C) Why use VR for sports? Explain the benefits.</span>
+                <span class="marks">[8 Marks]</span>
+            </div>
+            <div class="answer-box">
+                <ul>
+                    <li><strong>Natural control interface:</strong> Players use a handheld controller with haptic feedback that effectively mimics the physical sensation of holding a table tennis racket.</li>
+                    <li><strong>Provides a safe and controlled environment:</strong> Allows players to practice without needing massive physical space or dealing with environmental distractions.</li>
+                    <li><strong>Network / Telepresence capability:</strong> Allows players to play and compete in real-time with opponents located anywhere in the world.</li>
+                    <li><strong>Performance Tracking:</strong> The system can easily track swing speed, reaction time, and scoring accuracy for training improvements.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="question-group">
+            <div class="question-header">
+                <span>(D) Identify the senses that are simulated by the virtual reality application in Figure 1.</span>
+                <span class="marks">[3 Marks]</span>
+            </div>
+            <div class="answer-box">
+                <ul>
+                    <li><strong>Visual Sense:</strong> Simulated through the stereoscopic displays inside the VR headset.</li>
+                    <li><strong>Auditory Sense:</strong> Simulated using spatial audio (e.g., the sound of the ball bouncing on the virtual table).</li>
+                    <li><strong>Haptic Sense:</strong> Simulated via force feedback/vibration on the handheld console when hitting the virtual ball.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question-group">
+            <div class="question-header">
+                <span>(E) Discuss the performance in terms of sense of presence and perception.</span>
+                <span class="marks">[6 Marks]</span>
+            </div>
+            <div class="answer-box">
+                <strong>Sense of Presence:</strong> It provides a psychological feeling of "being there" in the virtual stadium. Because the HMD restricts the physical view entirely, the user is deeply engrossed in the game.<br><br>
+                <strong>Perception:</strong> For a fast-paced sport like table tennis, the system must have extremely <strong>low latency (update rate)</strong>. High synchronization between the player's physical swing and the visual display ensures motor perception matches visual perception perfectly, avoiding disorientation.
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2 class="card-title">Question 2: Flight Simulator & Facial Mocap</h2>
+
+        <div class="image-context">
+            <div class="image-caption">Rajah 2: Susun atur kokpit Boeing 777</div>
+            <img src="images/q2_boeing_cockpit.jpg" alt="Rajah 2 Kokpit Boeing" class="actual-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div class="search-guide" style="display:none;">
+                <p>📸 SLOT GAMBAR SOALAN</p>
+                <p>Sila crop gambar Rajah 2 dari soalan Past Year dan namakan fail sebagai:</p>
+                <span class="search-query">q2_boeing_cockpit.jpg</span>
+            </div>
+        </div>
+        
+        <div class="question-group">
+            <div class="question-header">
+                <span>(A) Draw the architecture of virtual environment for the proposed Boeing 777 simulator and recommend suggestions.</span>
+                <span class="marks">[15 Marks]</span>
+            </div>
+
+            <div class="image-context" style="border-color: var(--retro-green);">
+                <div class="image-caption" style="color: var(--retro-green);">Ruang Jawapan: Lukisan VR Architecture</div>
+                <img src="images/ans_q2_architecture.jpg" alt="Jawapan Architecture Diagram" class="actual-image" style="border-color: var(--retro-green);" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="search-guide" style="display:none; border-color: var(--retro-green);">
+                    <p>✏️ SLOT JAWAPAN (GOOGLE SEARCH)</p>
+                    <p>Cari gambar <i>Burdea and Coiffet VR system architecture</i>, namakan fail sebagai:</p>
+                    <span class="search-query" style="color: var(--retro-green);">ans_q2_architecture.jpg</span>
+                </div>
+            </div>
+
+            <div class="answer-box">
+                <strong>Recommendations for Boeing 777 Simulator:</strong>
+                <ul>
+                    <li><strong>Input Devices:</strong> Flight yoke (steering), throttle quadrant, and rudder pedals.</li>
+                    <li><strong>Output Devices:</strong> High-resolution multi-screen surround displays or HMD, spatial audio for engine sounds, and a motion platform (hydraulic) for turbulence feedback.</li>
+                    <li><strong>VE Software / Database:</strong> 3D geographical world maps, airport runway models, and Boeing cockpit interior models.</li>
+                    <li><strong>Simulation Engine:</strong> Software computing real-time aerodynamics, gravity, and weather physics.</li>
+                    <li><strong>UI / Task Module:</strong> Dashboards displaying altitude, speed, and emergency scenarios for the pilot to execute.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="image-context">
+            <div class="image-caption">Rajah 3: Teknologi penjejakan untuk menangkap gerakan muka</div>
+            <img src="images/q2_facial_tracking.jpg" alt="Rajah 3 Facial Tracking" class="actual-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div class="search-guide" style="display:none;">
+                <p>📸 SLOT GAMBAR SOALAN</p>
+                <p>Sila crop gambar Rajah 3 (Gollum) dari soalan Past Year dan namakan fail sebagai:</p>
+                <span class="search-query">q2_facial_tracking.jpg</span>
+            </div>
+        </div>
+
+        <div class="question-group">
+            <div class="question-header">
+                <span>(B) Suggest a suitable tracking technology for facial motion capture and its advantages.</span>
+                <span class="marks">[10 Marks]</span>
+            </div>
+            <div class="answer-box">
+                <strong>Suggested Technology:</strong> Optical Tracking System (Marker-Based).<br>
+                <em>(Using high-speed infrared cameras to track small reflective dot markers placed on the actor's face).</em><br><br>
+                <strong>Advantages:</strong>
+                <ul>
+                    <li><strong>High Accuracy and Resolution:</strong> Capable of capturing sub-millimeter micro-expressions and subtle facial twitches realistically.</li>
+                    <li><strong>Fast Update Rate (Low Latency):</strong> Allows real-time synchronization between the actor's physical face and the CGI character.</li>
+                    <li><strong>6-Degrees of Freedom (6DOF):</strong> Tracks position and rotation perfectly, ensuring dynamic 3D translation into the animation software.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2 class="card-title">Question 3: Human Factors & Cyber Sickness</h2>
+
+        <div class="image-context">
+            <div class="image-caption">Rajah 3: Bidang Penyelidikan Faktor Manusia</div>
+            <img src="images/q3_human_factor_venn.jpg" alt="Rajah 3 Venn Diagram" class="actual-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div class="search-guide" style="display:none;">
+                <p>📸 SLOT GAMBAR SOALAN</p>
+                <p>Sila crop gambar rajah Venn (Rajah 3) dari soalan Past Year dan namakan fail sebagai:</p>
+                <span class="search-query">q3_human_factor_venn.jpg</span>
+            </div>
+        </div>
+        
+        <div class="question-group">
+            <div class="question-header">
+                <span>(A) Identify the missing fields within the Human-Factor research area diagram.</span>
+                <span class="marks">[2 Marks]</span>
+            </div>
+            <div class="answer-box">
+                <ul>
+                    <li>Missing Field 1: <strong>Health and Safety</strong></li>
+                    <li>Missing Field 2: <strong>System / Interaction Effectiveness</strong></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="question-group">
+            <div class="question-header">
+                <span>(B) Define human factor in a virtual environment (VE).</span>
+                <span class="marks">[3 Marks]</span>
+            </div>
+            <div class="answer-box">
+                Human factors in a Virtual Environment is the study of humans and their interaction with the virtual system. It focuses on optimizing human-system performance, ensuring user comfort, and minimizing health risks like cyber sickness.
+            </div>
+        </div>
+
+        <div class="question-group">
+            <div class="question-header">
+                <span>(C) Draw the stages involve in virtual reality human performance study.</span>
+                <span class="marks">[10 Marks]</span>
+            </div>
+
+            <div class="image-context" style="border-color: var(--retro-green);">
+                <div class="image-caption" style="color: var(--retro-green);">Ruang Jawapan: Carta Alir Stages of HP Study</div>
+                <img src="images/ans_q3_hp_stages.jpg" alt="Jawapan Flowchart" class="actual-image" style="border-color: var(--retro-green);" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="search-guide" style="display:none; border-color: var(--retro-green);">
+                    <p>✏️ SLOT JAWAPAN (GOOGLE SEARCH)</p>
+                    <p>Cari carta alir "stages involved in virtual reality human performance", namakan fail sebagai:</p>
+                    <span class="search-query" style="color: var(--retro-green);">ans_q3_hp_stages.jpg</span>
+                </div>
+            </div>
+
+            <div class="answer-box">
+                <ul>
+                    <li><strong>Stage 1:</strong> Task analysis and requirement definition.</li>
+                    <li><strong>Stage 2:</strong> Experimental design and variable selection.</li>
+                    <li><strong>Stage 3:</strong> VR exposure or trial phase.</li>
+                    <li><strong>Stage 4:</strong> Data collection (objective metrics & subjective questionnaires).</li>
+                    <li><strong>Stage 5:</strong> Data analysis and system evaluation.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="image-context">
+            <div class="image-caption">Rajah 4: Cyber sickness model</div>
+            <img src="images/q3_cybersickness_model.jpg" alt="Rajah 4 Cyber Sickness" class="actual-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div class="search-guide" style="display:none;">
+                <p>📸 SLOT GAMBAR SOALAN</p>
+                <p>Sila crop gambar Rajah 4 dari soalan Past Year dan namakan fail sebagai:</p>
+                <span class="search-query">q3_cybersickness_model.jpg</span>
+            </div>
+        </div>
+
+        <div class="question-group">
+            <div class="question-header">
+                <span>(D) Complete the missing components of the Cyber sickness model.</span>
+                <span class="marks">[10 Marks]</span>
+            </div>
+            
+            <div class="answer-box">
+                <ul>
+                    <li><strong>Input 1 (Top Left):</strong> Visual Input (Sight).</li>
+                    <li><strong>Input 2 (Bottom Left):</strong> Vestibular Input (Balance System).</li>
+                    <li><strong>Process (Center):</strong> Sensory Comparator (in the Central Nervous System).</li>
+                    <li><strong>State (Top Right):</strong> Sensory Conflict.</li>
+                    <li><strong>Result (Bottom Right):</strong> Symptoms / Simulation Sickness.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2 class="card-title">Question 4: AR in Retail & HoloLens</h2>
+        
+        <div class="question-group">
+            <div class="question-header">
+                <span>(A & B) Identify the most suitable types of AR technology for this retail initiative and explain the rationale.</span>
+                <span class="marks">[7 Marks]</span>
+            </div>
+            <div class="answer-box">
+                <strong>Suggestion:</strong> 
+                <ul>
+                    <li>Markerless Augmented Reality (specifically SLAM - Simultaneous Localization and Mapping / Surface Tracking).</li>
+                </ul>
+                <br>
+                <strong>Rationale (Benefits):</strong>
+                <ul>
+                    <li><strong>High Accessibility:</strong> Customers do not need to print physical QR codes or markers to place on their living room floors. They can just point their phone camera anywhere.</li>
+                    <li><strong>Accurate Scaling:</strong> Surface tracking sensors automatically detect floor planes, allowing the app to render 3D furniture perfectly to scale in the real-world space.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="question-group">
+            <div class="question-header">
+                <span>(C) Discuss the differences between Marker-based and Markerless AR.</span>
+                <span class="marks">[8 Marks]</span>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Marker-Based AR</th>
+                        <th>Markerless AR</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Trigger Mechanism</strong></td>
+                        <td>Requires a predefined visual cue (e.g., a barcode or printed image catalog) to initiate 3D rendering.</td>
+                        <td>Relies on device sensors, gyroscopes, and environmental scanning (SLAM) to place objects.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Use Case Example</strong></td>
+                        <td>Scanning an IKEA printed brochure to see a small 3D chair model pop up on the paper.</td>
+                        <td>Using the IKEA Place app to drop a life-sized virtual sofa directly onto an empty physical floor.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="question-group">
+            <div class="question-header">
+                <span>(D) Evaluate the impact of HoloLens on fields such as healthcare and education with use cases.</span>
+                <span class="marks">[10 Marks]</span>
+            </div>
+            <div class="answer-box">
+                <ul>
+                    <li><strong>Healthcare:</strong> HoloLens allows surgeons to view 3D MRI/CT scans overlaid directly onto a patient's body during surgery in real-time, improving precision. Medical students can also practice dissecting holographic anatomy models interactively.</li>
+                    <li><strong>Education:</strong> HoloLens transforms classrooms through experiential learning. Students can view and manipulate complex 3D holographic phenomena (like the solar system or molecular structures) floating in the middle of the classroom, enhancing collaborative learning.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

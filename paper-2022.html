@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BITM 3223 - VR 2022/2023 Schema!</title>
+    <!-- Classic Cartoon Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fbf5e9; 
+            --ink-black: #111;   
+            --retro-red: #e63946;
+            --retro-blue: #457b9d;
+            --retro-yellow: #f4a261;
+            --retro-green: #2a9d8f;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: radial-gradient(var(--ink-black) 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: var(--ink-black);
+            font-family: 'Fredoka', sans-serif;
+            line-height: 1.6;
+            padding: 3rem 1.5rem;
+        }
+
+        .container { max-width: 1000px; margin: 0 auto; }
+
+        /* Hero Header */
+        header {
+            text-align: center;
+            margin-bottom: 4rem;
+            background-color: #fff;
+            border: 6px solid var(--ink-black);
+            border-radius: 30px;
+            padding: 3rem 2rem;
+            box-shadow: 12px 12px 0px var(--ink-black);
+            transform: rotate(-2deg);
+            transition: transform 0.3s ease;
+        }
+        header:hover { transform: rotate(0deg) scale(1.02); }
+        header h1 {
+            font-family: 'Bangers', cursive;
+            font-size: 4.5rem;
+            letter-spacing: 2px;
+            color: var(--retro-red);
+            text-shadow: 4px 4px 0px var(--ink-black);
+            margin-bottom: 0.5rem;
+            line-height: 1.1;
+        }
+        header p { font-size: 1.4rem; font-weight: 700; color: var(--retro-blue); text-transform: uppercase; }
+
+        /* Question Cards */
+        .card {
+            background-color: #fff;
+            border: 5px solid var(--ink-black);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 3.5rem;
+            box-shadow: 10px 10px 0px var(--ink-black);
+            position: relative;
+        }
+        .card::before {
+            content: ''; position: absolute; top: -15px; left: 20px; width: 60px; height: 25px;
+            background-color: var(--retro-yellow); border: 3px solid var(--ink-black); transform: rotate(-10deg);
+        }
+        .card-title {
+            font-family: 'Bangers', cursive; font-size: 2.5rem; color: var(--ink-black);
+            margin-bottom: 2rem; border-bottom: 4px dashed var(--ink-black); padding-bottom: 1rem; letter-spacing: 1px;
+        }
+
+        /* Sub-questions */
+        .question-group {
+            margin-bottom: 2.5rem; background-color: #f8f9fa; border: 3px solid var(--ink-black);
+            border-radius: 15px; padding: 1.5rem; box-shadow: 5px 5px 0px rgba(17, 17, 17, 0.2);
+        }
+        .question-header {
+            font-size: 1.2rem; font-weight: 700; display: flex; justify-content: space-between;
+            align-items: flex-start; gap: 1rem; margin-bottom: 1rem;
+        }
+        .marks {
+            background-color: var(--retro-red); color: #fff; padding: 0.3rem 0.8rem;
+            border: 3px solid var(--ink-black); border-radius: 10px; font-weight: 900;
+            box-shadow: 3px 3px 0px var(--ink-black); white-space: nowrap; transform: rotate(3deg);
+        }
+
+        /* Answers */
+        .answer-box {
+            font-size: 1.05rem; font-weight: 600; background-color: #fff; padding: 1.5rem;
+            border: 3px solid var(--ink-black); border-radius: 10px; margin-bottom: 1rem;
+        }
+        .answer-box ul { margin-left: 1.5rem; margin-top: 0.5rem; }
+        .answer-box li { margin-bottom: 0.5rem; }
+        .answer-box strong { color: var(--retro-red); font-weight: 900; }
+
+        /* Highlighted Keywords */
+        .keyword-tag {
+            display: inline-block; background-color: var(--retro-yellow); color: var(--ink-black);
+            padding: 0.5rem 1rem; border: 3px solid var(--ink-black); border-radius: 10px;
+            font-weight: 800; font-size: 0.9rem; box-shadow: 3px 3px 0px var(--ink-black); text-transform: uppercase;
+        }
+
+        /* Image & Placeholder Guides */
+        .image-context {
+            background-color: #fff; border: 4px solid var(--ink-black); border-radius: 12px;
+            padding: 1rem; margin-bottom: 1.5rem; box-shadow: 5px 5px 0px var(--ink-black);
+        }
+        .image-caption {
+            font-weight: 700; font-size: 1.1rem; color: var(--retro-blue);
+            text-align: center; margin-bottom: 1rem; border-bottom: 2px dashed var(--ink-black); padding-bottom: 0.5rem;
+        }
+        .actual-image {
+            width: 100%; max-width: 600px; border: 4px solid var(--ink-black); border-radius: 10px;
+            margin: 0 auto; display: block;
+        }
+        .search-guide {
+            background-color: #e5e7eb; color: var(--ink-black); border: 4px dashed var(--retro-red);
+            border-radius: 12px; padding: 2rem; margin: 1rem auto; text-align: center; max-width: 600px;
+        }
+        .search-guide p { font-weight: 700; font-size: 1.1rem; margin-bottom: 0.5rem; }
+        .search-query {
+            display: inline-block; background-color: #fff; color: var(--retro-red); font-family: monospace;
+            font-size: 1.2rem; font-weight: bold; padding: 0.5rem 1rem; border: 3px solid var(--ink-black);
+            border-radius: 8px; margin-top: 0.5rem;
+        }
+
+        /* Custom Table */
+        table {
+            width: 100%; border-collapse: collapse; margin: 1.5rem 0; background-color: #fff;
+            border: 4px solid var(--ink-black); border-radius: 10px; overflow: hidden; box-shadow: 5px 5px 0px var(--ink-black);
+        }
+        th, td { padding: 1rem; text-align: left; border: 3px solid var(--ink-black); }
+        th { background-color: var(--retro-green); color: #fff; font-family: 'Bangers', cursive; font-size: 1.4rem; letter-spacing: 1px; }
+        td { font-weight: 600; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Virtual Reality<br>Technology</h1>
+        <p>BITM 3223 • Past Year Schema (2022/2023)</p>
+    </header>
+
+    <!-- QUESTION 1 -->
+    <div class="card">
+        <h2 class="card-title">Question 1: VR Environment (Haptics)</h2>
+        
+        <!-- Q1 CONTEXT IMAGE -->
+        <div class="image-context">
+            <div class="image-caption">Rajah 1: Persekitaran Realiti Maya</div>
+            <img src="images/q1_vr_environment.jpg" alt="Rajah 1 VR Environment" class="actual-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div class="search-guide" style="display:none;">
+                <p>📸 SLOT GAMBAR SOALAN</p>
+                <p>Sila crop gambar Rajah 1 (Venn Diagram) dari soalan Past Year dan namakan fail sebagai:</p>
+                <span class="search-query">q1_vr_environment.jpg</span>
+            </div>
+        </div>
+
+        <div class="question-group">
+            <div class="question-header">
+                <span>(A) Why do you think haptic environment can leverage user experience in Virtual Reality?</span>
+                <span class="marks">[3 Marks]</span>
+            </div>
+            <div class="answer-box">
+                Haptic environment leverages user experience because it adds the <strong>sense of touch and force feedback</strong> to the simulation. This closes the sensory gap between merely "seeing" a virtual object and physically "feeling" its presence, weight, or texture.
+            </div>
+        </div>
+
+        <div class="question-group">
+            <div class="question-header">
+                <span>(B) How can it leverage the user experience?</span>
+                <span class="marks">[2 Marks]</span>
+            </div>
+            <div class="answer-box">
+                It leverages the experience by increasing the <strong>sense of immersion and realism</strong>. When a user interacts with a virtual object, the system provides physical confirmation (resistance or vibration), making the virtual interaction feel grounded in reality.
+            </div>
+        </div>
+
+        <div class="question-group">
+            <div class="question-header">
+                <span>(C) Provide example that can support your above answers.</span>
+                <span class="marks">[3 Marks]</span>
+            </div>
+            <div class="answer-box">
+                <ul>
+                    <li>Using <strong>haptic gloves</strong> that vibrate and restrict finger movement when grabbing a virtual ball to simulate its solid shape.</li>
+                    <li>Using a <strong>force-feedback steering wheel</strong> in a racing simulator that physically shakes when driving over rough virtual terrain.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- QUESTION 2 -->
+    <div class="card">
+        <h2 class="card-title">Question 2: Degree of Freedom (DoF)</h2>
+        
+        <div class="question-group">
+            <div class="question-header">
+                <span>(A) Define what is DoF in VR.</span>
+                <span class="marks">[2 Marks]</span>
+            </div>
+            <div class="answer-box">
+                Degree of Freedom (DoF) refers to the number of basic ways a rigid object can move through 3D space, determining how user movements are tracked within the virtual environment.
+            </div>
+        </div>
+
+        <div class="question-group">
+            <div class="question-header">
+                <span>(B) Describe what is 3DoF and 6DoF.</span>
+                <span class="marks">[6 Marks]</span>
+            </div>
+            <div class="answer-box">
+                <ul>
+                    <li><strong>3DoF (Three Degrees of Freedom):</strong> Tracks only rotational movements of the head (Pitch, Yaw, Roll). The user can look around, but physical body movement (like stepping forward) is not tracked.</li>
+                    <li><strong>6DoF (Six Degrees of Freedom):</strong> Tracks both rotational movements (Pitch, Yaw, Roll) and translational movements (Surge, Heave, Sway). The user can look around AND physically walk around the virtual space.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="question-group">
+            <div class="question-header">
+                <span>(C) Provide TWO (2) advantages and TWO (2) disadvantages for each of 3DoF and 6DoF.</span>
+                <span class="marks">[8 Marks]</span>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>Advantages</th>
+                        <th>Disadvantages</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>3DoF</strong></td>
+                        <td>1. Cheaper and more accessible hardware.<br>2. Requires minimal physical space to play.</td>
+                        <td>1. Lower level of immersion.<br>2. Can cause motion sickness if the user tries to lean or walk.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>6DoF</strong></td>
+                        <td>1. Highly immersive and realistic experience.<br>2. Reduces sensory conflict (less motion sickness).</td>
+                        <td>1. Hardware is typically more expensive.<br>2. Requires a larger, cleared physical room-scale space.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="question-group">
+            <div class="question-header">
+                <span>(D) Give example of THREE (3) different conditions that is suitable for each of 3DoF and 6DoF.</span>
+                <span class="marks">[6 Marks]</span>
+            </div>
+            <div class="answer-box">
+                <strong>Conditions suitable for 3DoF:</strong>
+                <ol>
+                    <li>Viewing 360-degree cinematic videos or virtual tours.</li>
+                    <li>Playing seated, stationary VR games (like a cockpit flight simulator).</li>
+                    <li>Mobile-based VR experiences with limited tracking capabilities.</li>
+                </ol>
+                <br>
+                <strong>Conditions suitable for 6DoF:</strong>
+                <ol>
+                    <li>Room-scale interactive gaming (e.g., dodging physical obstacles).</li>
+                    <li>Professional medical or surgical training simulations.</li>
+                    <li>Architectural walkthroughs where users need to explore physical space.</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="question-group">
+            <div class="question-header">
+                <span>(E) Identify THREE (3) key differences in developing VR experience for 3DoF vs 6DoF.</span>
+                <span class="marks">[6 Marks]</span>
+            </div>
+            <div class="answer-box">
+                <ul>
+                    <li><strong>Environment Design:</strong> 3DoF environments are usually designed around a fixed central viewpoint, whereas 6DoF environments require fully modeled, navigable 3D geometry from all angles.</li>
+                    <li><strong>Locomotion Mechanics:</strong> 3DoF relies heavily on teleportation, controller joysticks, or "on-rails" movement. 6DoF allows for actual physical walking mapping.</li>
+                    <li><strong>Interaction Complexity:</strong> 3DoF typically uses gaze-based selection or simple laser-pointer controllers. 6DoF utilizes complex spatial hand tracking for grabbing and manipulating objects naturally.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- QUESTION 3 -->
+    <div class="card">
+        <h2 class="card-title">Question 3: Dynamic Bus Simulator</h2>
+
+        <!-- Q3 CONTEXT IMAGE -->
+        <div class="image-context">
+            <div class="image-caption">Rajah 2: Simulator Bas Dinamik RapidKL</div>
+            <img src="images/q3_bus_simulator.jpg" alt="Rajah 2 Bus Simulator" class="actual-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div class="search-guide" style="display:none;">
+                <p>📸 SLOT GAMBAR SOALAN</p>
+                <p>Sila crop gambar Rajah 2 dari soalan Past Year dan namakan fail sebagai:</p>
+                <span class="search-query">q3_bus_simulator.jpg</span>
+            </div>
+        </div>
+        
+        <div class="question-group">
+            <div class="question-header">
+                <span>(A) Classify the type of VR for the bus simulator. Provide your justification.</span>
+                <span class="marks">[5 Marks]</span>
+            </div>
+            <div class="answer-box">
+                <strong>Classification:</strong> Semi-Immersive VR (Projection-based).<br><br>
+                <strong>Justification:</strong> The user is seated inside a physical mock-up of a bus cabin with real physical controls (steering wheel, pedals) while viewing the virtual environment projected onto large screens in front of them, rather than wearing a fully isolating Head-Mounted Display (HMD).
+            </div>
+        </div>
+
+        <div class="question-group">
+            <div class="question-header">
+                <span>(B) Why do you think the company uses VR to train their drivers? Explain FIVE (5) benefits.</span>
+                <span class="marks">[10 Marks]</span>
+            </div>
+            <div class="answer-box">
+                The company uses VR to provide a safe, risk-free environment for new drivers. <br><br>
+                <strong>Benefits:</strong>
+                <ol>
+                    <li><strong>Enhanced Safety:</strong> Trainees can practice handling emergency scenarios (like brake failure) without risking real-world accidents.</li>
+                    <li><strong>Cost Reduction:</strong> Saves money on fuel, bus maintenance, and vehicle wear-and-tear during the training period.</li>
+                    <li><strong>Scenario Control:</strong> Instructors can instantly change weather conditions (heavy rain, fog) or simulate unpredictable traffic hazards.</li>
+                    <li><strong>Repetition and Mastery:</strong> Drivers can repeatedly practice driving on difficult or unfamiliar routes until they achieve mastery.</li>
+                    <li><strong>Accurate Assessment:</strong> The simulator automatically records objective data (reaction times, braking pressure) for performance review.</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="question-group">
+            <div class="question-header">
+                <span>(C) Identify the senses that are simulated by the bus simulator.</span>
+                <span class="marks">[4 Marks]</span>
+            </div>
+            <div class="answer-box">
+                <ul>
+                    <li><strong>Visual Sense:</strong> Simulated through the dynamic graphics on the projection screens.</li>
+                    <li><strong>Auditory Sense:</strong> Simulated through bus engine noises and passenger conversations.</li>
+                    <li><strong>Haptic Sense:</strong> Simulated via force feedback on the physical steering wheel.</li>
+                    <li><strong>Vestibular / Kinesthetic Sense:</strong> Simulated if the cabin utilizes a dynamic motion platform to mimic the physical tilting or bumping of the bus.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="question-group">
+            <div class="question-header">
+                <span>(D) Discuss the performances of the dynamic bus simulator in terms of sense of presence and perception.</span>
+                <span class="marks">[6 Marks]</span>
+            </div>
+            <div class="answer-box">
+                <strong>Sense of Presence:</strong> It is high because the physical cabin mock-up perfectly aligns with the visual simulation, creating a strong mental illusion that the driver is operating a real bus.<br><br>
+                <strong>Perception:</strong> Good perception relies on strict synchronization. If the driver turns the steering wheel, the visual turning of the bus on the screen and the physical tilt of the motion platform must happen with zero latency. If there is a delay, it creates sensory conflict between the visual and vestibular systems.
+            </div>
+        </div>
+    </div>
+
+    <!-- QUESTION 4 -->
+    <div class="card">
+        <h2 class="card-title">Question 4: Motion Capture Tracking</h2>
+        
+        <div class="question-group">
+            <div class="question-header">
+                <span>(A) Give TWO (2) recommendations with justifications of a suitable tracking technology for the motion capture process (Dynamic gameplay, large studio with many light fixtures).</span>
+                <span class="marks">[10 Marks]</span>
+            </div>
+            <div class="answer-box">
+                <strong>Recommendation 1: Inertial Tracking System (IMU-based)</strong>
+                <ul>
+                    <li><strong>Justification:</strong> Inertial trackers (using gyroscopes and accelerometers) do not rely on cameras, making them completely immune to interference from the studio's bright light fixtures and totally free from occlusion issues during dynamic character actions.</li>
+                </ul>
+                <br>
+                <strong>Recommendation 2: Active Optical Tracking System</strong>
+                <ul>
+                    <li><strong>Justification:</strong> By using active LED markers that emit specific infrared light frequencies, paired with filtered cameras, this system can ignore the ambient light fixtures in the studio while capturing highly accurate, dynamic 6DOF movement.</li>
+                </ul>
+            </div>
+            <div class="keyword-tag">⭐ Keywords: Inertial Tracking (Immune to light/occlusion), Active Optical Tracking (LEDs bypass ambient light)</div>
+        </div>
+    </div>
+
+    <!-- QUESTION 5 -->
+    <div class="card">
+        <h2 class="card-title">Question 5: Cyber Sickness Model</h2>
+
+        <!-- Q5 CONTEXT IMAGE -->
+        <div class="image-context">
+            <div class="image-caption">Rajah 3: Model Penyakit Siber (Soalan)</div>
+            <img src="images/q5_cybersickness_question.jpg" alt="Rajah 3 Cyber Sickness" class="actual-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div class="search-guide" style="display:none;">
+                <p>📸 SLOT GAMBAR SOALAN</p>
+                <p>Sila crop gambar Rajah 3 dari soalan Past Year dan namakan fail sebagai:</p>
+                <span class="search-query">q5_cybersickness_question.jpg</span>
+            </div>
+        </div>
+
+        <div class="question-group">
+            <div class="question-header">
+                <span>(A) Fill in the blank in the following model of cyber sickness.</span>
+                <span class="marks">[10 Marks]</span>
+            </div>
+
+            <!-- Q5 ANSWER DRAWING -->
+            <div class="image-context" style="border-color: var(--retro-green);">
+                <div class="image-caption" style="color: var(--retro-green);">Ruang Jawapan: Model Penyakit Siber</div>
+                <img src="images/ans_q5_cybersickness.jpg" alt="Jawapan Cyber Sickness" class="actual-image" style="border-color: var(--retro-green);" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="search-guide" style="display:none; border-color: var(--retro-green);">
+                    <p>✏️ SLOT JAWAPAN (GOOGLE SEARCH)</p>
+                    <p>Cari gambar "cyber sickness model sensory conflict theory", namakan fail sebagai:</p>
+                    <span class="search-query" style="color: var(--retro-green);">ans_q5_cybersickness.jpg</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- QUESTION 6 -->
+    <div class="card">
+        <h2 class="card-title">Question 6: Virtuality Continuum & MR</h2>
+
+        <div class="question-group">
+            <div class="question-header">
+                <span>(A) Illustrate the diagram of virtuality continuum.</span>
+                <span class="marks">[10 Marks]</span>
+            </div>
+
+            <!-- Q6(a) ANSWER DRAWING -->
+            <div class="image-context" style="border-color: var(--retro-green);">
+                <div class="image-caption" style="color: var(--retro-green);">Ruang Jawapan: Milgram's Virtuality Continuum</div>
+                <img src="images/ans_q6_virtuality_continuum.jpg" alt="Jawapan Virtuality Continuum" class="actual-image" style="border-color: var(--retro-green);" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="search-guide" style="display:none; border-color: var(--retro-green);">
+                    <p>✏️ SLOT JAWAPAN (GOOGLE SEARCH)</p>
+                    <p>Cari rajah "Milgram's Virtuality Continuum", namakan fail sebagai:</p>
+                    <span class="search-query" style="color: var(--retro-green);">ans_q6_virtuality_continuum.jpg</span>
+                    <br>
+                    <ul style="text-align: left; background: #fff; color: #111; padding: 1rem; border-radius: 8px; margin-top: 10px;">
+                        <li><strong>Far Left:</strong> Real Environment.</li>
+                        <li><strong>Middle Left:</strong> Augmented Reality (AR).</li>
+                        <li><strong>Middle Right:</strong> Augmented Virtuality (AV).</li>
+                        <li><strong>Far Right:</strong> Virtual Environment (VR).</li>
+                        <li><strong>Top Bracket:</strong> Mixed Reality (MR) covering everything between Real and Virtual.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="question-group">
+            <div class="question-header">
+                <span>(B) Explain what is the differences between virtual reality, augmented reality, and mixed reality technology.</span>
+                <span class="marks">[9 Marks]</span>
+            </div>
+            <div class="answer-box">
+                <ul>
+                    <li><strong>Virtual Reality (VR):</strong> A completely artificial, computer-generated 3D environment that entirely replaces the user's physical world. The user is fully immersed and isolated from reality.</li>
+                    <li><strong>Augmented Reality (AR):</strong> Overlays digital information (text, 2D images, or 3D models) onto the user's view of the real physical world, where the real world remains the primary focus.</li>
+                    <li><strong>Mixed Reality (MR):</strong> A merging of real and virtual worlds where physical and digital objects co-exist and interact in real-time (e.g., a digital ball bouncing off a physical table).</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

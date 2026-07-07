@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BITM 3223 - VR Study Hub!</title>
+    <!-- Classic Cartoon Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fbf5e9; /* Vintage paper cream */
+            --ink-black: #111;   
+            --retro-red: #e63946;
+            --retro-blue: #457b9d;
+            --retro-yellow: #f4a261;
+            --retro-green: #2a9d8f;
+            --retro-gray: #9ca3af;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: radial-gradient(var(--ink-black) 1.5px, transparent 1.5px);
+            background-size: 25px 25px;
+            color: var(--ink-black);
+            font-family: 'Fredoka', sans-serif;
+            line-height: 1.6;
+            padding: 3rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            flex: 1;
+            width: 100%;
+        }
+
+        /* Hero Header */
+        header {
+            text-align: center;
+            margin-bottom: 4rem;
+            background-color: #fff;
+            border: 6px solid var(--ink-black);
+            border-radius: 30px;
+            padding: 3rem 2rem;
+            box-shadow: 12px 12px 0px var(--ink-black);
+            transform: rotate(-1deg);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        header:hover {
+            transform: rotate(1deg) scale(1.02);
+        }
+
+        .course-code {
+            display: inline-block;
+            background-color: var(--retro-yellow);
+            padding: 0.3rem 1rem;
+            border: 3px solid var(--ink-black);
+            border-radius: 15px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            box-shadow: 4px 4px 0px var(--ink-black);
+            transform: rotate(-3deg);
+        }
+
+        header h1 {
+            font-family: 'Bangers', cursive;
+            font-size: 4rem;
+            letter-spacing: 2px;
+            color: var(--retro-red);
+            text-shadow: 4px 4px 0px var(--ink-black);
+            margin-bottom: 0.5rem;
+            line-height: 1.1;
+        }
+
+        header p {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--retro-blue);
+        }
+
+        /* Level Select Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        /* Interactive Level Cards */
+        .card {
+            background-color: #fff;
+            border: 5px solid var(--ink-black);
+            border-radius: 20px;
+            padding: 2rem;
+            text-decoration: none;
+            color: inherit;
+            position: relative;
+            box-shadow: 8px 8px 0px var(--ink-black);
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .card:hover:not(.locked) {
+            transform: translateY(-8px) rotate(2deg);
+            box-shadow: 12px 16px 0px var(--ink-black);
+            border-color: var(--retro-red);
+        }
+
+        .card.locked {
+            background-color: #f3f4f6;
+            border-color: var(--retro-gray);
+            box-shadow: 8px 8px 0px var(--retro-gray);
+            cursor: not-allowed;
+            opacity: 0.8;
+        }
+
+        /* Decorative Tape */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -12px;
+            width: 50px;
+            height: 20px;
+            border: 3px solid var(--ink-black);
+        }
+        
+        .card:nth-child(1)::before { background-color: var(--retro-yellow); left: 20px; transform: rotate(-10deg); }
+        .card:nth-child(2)::before { background-color: var(--retro-gray); right: 20px; transform: rotate(15deg); border-color: var(--ink-black); }
+        .card:nth-child(3)::before { background-color: var(--retro-green); left: 30px; transform: rotate(-5deg); border-color: var(--ink-black); }
+
+        /* Badges */
+        .badge {
+            font-family: 'Bangers', cursive;
+            font-size: 1.3rem;
+            padding: 0.3rem 1rem;
+            border: 3px solid var(--ink-black);
+            border-radius: 10px;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+            box-shadow: 3px 3px 0px var(--ink-black);
+        }
+
+        .badge.ready {
+            background-color: var(--retro-green);
+            color: #fff;
+            transform: rotate(-3deg);
+        }
+
+        .badge.pending {
+            background-color: var(--retro-gray);
+            color: #fff;
+            border-color: var(--retro-gray);
+            box-shadow: 3px 3px 0px var(--retro-gray);
+        }
+
+        .card-year {
+            font-family: 'Bangers', cursive;
+            font-size: 3rem;
+            color: var(--ink-black);
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 0px #fff, 4px 4px 0px var(--retro-blue);
+        }
+
+        .card.locked .card-year {
+            text-shadow: 2px 2px 0px #fff, 4px 4px 0px var(--retro-gray);
+        }
+
+        .card-desc {
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin-bottom: 2rem;
+            flex: 1;
+        }
+
+        /* Buttons */
+        .btn-play {
+            background-color: var(--retro-red);
+            color: #fff;
+            font-family: 'Bangers', cursive;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            padding: 0.5rem 2rem;
+            border: 4px solid var(--ink-black);
+            border-radius: 15px;
+            box-shadow: 4px 4px 0px var(--ink-black);
+            transition: transform 0.1s;
+        }
+
+        .card:hover:not(.locked) .btn-play {
+            transform: scale(1.1);
+            background-color: var(--retro-yellow);
+            color: var(--ink-black);
+        }
+
+        .btn-locked {
+            background-color: #d1d5db;
+            color: var(--retro-gray);
+            font-family: 'Bangers', cursive;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            padding: 0.5rem 2rem;
+            border: 4px solid var(--retro-gray);
+            border-radius: 15px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 4px dashed var(--ink-black);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        footer span {
+            color: var(--retro-red);
+            font-family: 'Bangers', cursive;
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="course-code">BITM 3223</div>
+        <h1>VR STUDY HUB!</h1>
+        <p>Choose your level. Master the past years.</p>
+    </header>
+
+    <div class="grid">
+        <!-- 2024/2025 PAPER -->
+        <a href="paper-2024.html" class="card">
+            <div class="badge ready">LIVE NOW!</div>
+            <div class="card-year">2024 / 2025</div>
+            <div class="card-desc">Final Exam Sem II. Features VR Firearms, Simulator Architecture & AR Tourism.</div>
+            <div class="btn-play">ENTER LEVEL</div>
+        </a>
+
+        <!-- 2023/2024 PAPER -->
+        <a href="paper-2023.html" class="card">
+            <div class="badge ready">LIVE NOW!</div>
+            <div class="card-year">2023 / 2024</div>
+            <div class="card-desc">Final Exam Sem II. Features VR Table Tennis, Boeing 777 Simulator & AR Retail.</div>
+            <div class="btn-play">ENTER LEVEL</div>
+        </a>
+
+        <!-- 2022/2023 PAPER -->
+        <a href="paper-2022.html" class="card">
+            <div class="badge ready">LIVE NOW!</div>
+            <div class="card-year">2022 / 2023</div>
+            <div class="card-desc">Final Exam Sem II. Features Haptics, DoF, RapidKL Bus Simulator & Virtuality Continuum.</div>
+            <div class="btn-play">ENTER LEVEL</div>
+        </a>
+    </div>
+</div>
+
+<footer>
+    <p>Built by <span>Ammar</span> | UTeM Interactive Media</p>
+</footer>
+
+</body>
+</html>
