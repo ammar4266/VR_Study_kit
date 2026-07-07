@@ -159,6 +159,8 @@
             .answer-box { padding: 1rem; font-size: 1rem; }
             .search-guide { padding: 1.5rem 1rem; }
             .search-query { font-size: 1rem; word-break: break-all; }
+            .image-context { padding: 0.8rem; }
+            .image-caption { font-size: 1rem; }
         }
     </style>
 </head>
@@ -167,20 +169,31 @@
 <div class="container">
     <header>
         <h1>Virtual Reality<br>Technology</h1>
-        <p>BITM 3223 • Complete Final Exam Schema (Chp 1 - AR)</p>
+        <p>BITM 3223 • Complete Final Exam Schema (2024/2025)</p>
     </header>
 
     <!-- QUESTION 1 -->
     <div class="card">
-        <h2 class="card-title">Question 1: VR Firearms Training</h2>
+        <h2 class="card-title">Question 1: Police Firearms Training</h2>
         
+        <!-- Q1 CONTEXT IMAGE -->
+        <div class="image-context">
+            <div class="image-caption">Rajah 1: Latihan Tembakan Polis VR</div>
+            <img src="images/q1_police_training.jpg" alt="Rajah 1 Latihan Tembakan" class="actual-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div class="search-guide" style="display:none;">
+                <p>📸 SLOT GAMBAR SOALAN</p>
+                <p>Sila crop gambar Rajah 1 dari soalan Past Year (2024/2025) dan namakan fail sebagai:</p>
+                <span class="search-query">q1_police_training.jpg</span>
+            </div>
+        </div>
+
         <div class="question-group">
             <div class="question-header">
                 <span>(A) What is Virtual Reality (VR)?</span>
                 <span class="marks">[3 Marks]</span>
             </div>
             <div class="answer-box">
-                Virtual Reality (VR) is a <strong>high-end user-computer interface</strong> that involves <strong>real-time simulation</strong> and interactions through <strong>multiple sensorial channels</strong> (such as visual, auditory, and haptic) to provide the user with a strong feeling of presence or immersion.
+                Virtual Reality (VR) is a <strong>high-end user-computer interface</strong> that involves <strong>real-time simulation</strong> and interactions through <strong>multiple sensorial channels</strong> (such as visual, auditory, and haptic) to provide the user with a strong feeling of presence or immersion[cite: 2].
             </div>
             <div class="keyword-tag">⭐ Keywords: High-end interface, Real-time simulation, Multiple sensorial channels</div>
         </div>
@@ -191,11 +204,11 @@
                 <span class="marks">[5 Marks]</span>
             </div>
             <div class="answer-box">
-                <strong>Classification:</strong> Full Immersive VR (Head-coupled).<br><br>
+                <strong>Classification:</strong> Full Immersive VR (Head-coupled)[cite: 3].<br><br>
                 <strong>Justifications:</strong>
                 <ul>
-                    <li><strong>Visual Isolation:</strong> User utilizes an HMD that isolates the physical world, providing a high scale of perception and high field of regard.</li>
-                    <li><strong>Sense of Immersion:</strong> Provides a "Medium-High" to "High" sense of immersion and situational awareness due to direct head-coupled visual updates.</li>
+                    <li><strong>Visual Isolation:</strong> User utilizes an HMD that isolates the physical world, providing a high scale of perception and high field of regard[cite: 3].</li>
+                    <li><strong>Sense of Immersion:</strong> Provides a "Medium-High" to "High" sense of immersion and situational awareness due to direct head-coupled visual updates[cite: 3].</li>
                 </ul>
             </div>
         </div>
@@ -207,10 +220,10 @@
             </div>
             <div class="answer-box">
                 <ul>
-                    <li><strong>Provide natural control interface:</strong> Officers can use a hand controller with proper haptic feedback (pistol vibration) to practice shooting naturally.</li>
-                    <li><strong>Enhance ability to deal with complex situations:</strong> The correct use of auditory displays (spatial audio) enhances the officer's situational awareness during complex simulations like hostage rescues.</li>
-                    <li><strong>Potential for low cost:</strong> The system reduces the massive expenses of purchasing live bullets and maintaining physical firing ranges.</li>
-                    <li><strong>Better and faster understanding:</strong> Provides means for intuitive operations, allowing recruits to learn tactical procedures faster than traditional classroom methods.</li>
+                    <li><strong>Provide natural control interface:</strong> Officers can use a hand controller with proper haptic feedback (pistol vibration) to practice shooting naturally[cite: 2].</li>
+                    <li><strong>Enhance ability to deal with complex situations:</strong> The correct use of auditory displays (spatial audio) enhances the officer's situational awareness during complex simulations like hostage rescues[cite: 2].</li>
+                    <li><strong>Potential for low cost:</strong> The system reduces the massive expenses of purchasing live bullets and maintaining physical firing ranges[cite: 2].</li>
+                    <li><strong>Better and faster understanding:</strong> Provides means for intuitive operations, allowing recruits to learn tactical procedures faster than traditional classroom methods[cite: 2].</li>
                 </ul>
             </div>
         </div>
@@ -222,9 +235,9 @@
             </div>
             <div class="answer-box">
                 <ul>
-                    <li><strong>Visual Sense:</strong> Simulated through the display inside the HMD.</li>
-                    <li><strong>Auditory Sense:</strong> Simulated using 3-Dimensional sound / spatial audio output.</li>
-                    <li><strong>Haptic Sense:</strong> Simulated via the physical vibration/force feedback from the input device (pistol).</li>
+                    <li><strong>Visual Sense:</strong> Simulated through the display inside the HMD[cite: 2].</li>
+                    <li><strong>Auditory Sense:</strong> Simulated using 3-Dimensional sound / spatial audio output[cite: 2].</li>
+                    <li><strong>Haptic Sense:</strong> Simulated via the physical vibration/force feedback from the input device (pistol)[cite: 2].</li>
                 </ul>
             </div>
         </div>
@@ -235,27 +248,43 @@
                 <span class="marks">[6 Marks]</span>
             </div>
             <div class="answer-box">
-                <strong>Sense of Presence:</strong> Refers to the psychological feeling of immersion (being absorbed/engrossed). High presence is achieved because the HMD restricts the physical view, ensuring the user's mind believes they are truly in the training environment.<br><br>
-                <strong>Perception:</strong> Refers to how human sensors process the simulated output. A good VR application minimizes <strong>latency (time delay between action and result)</strong> so that when the officer physically moves, their visual and haptic perception updates synchronously, avoiding sensory conflict.
+                <strong>Sense of Presence:</strong> Refers to the psychological feeling of immersion (being absorbed/engrossed)[cite: 3]. High presence is achieved because the HMD restricts the physical view, ensuring the user's mind believes they are truly in the training environment[cite: 3].<br><br>
+                <strong>Perception:</strong> Refers to how human sensors process the simulated output. A good VR application minimizes <strong>latency (time delay between action and result)</strong> so that when the officer physically moves, their visual and haptic perception updates synchronously, avoiding sensory conflict[cite: 4].
             </div>
         </div>
     </div>
 
     <!-- QUESTION 2 -->
     <div class="card">
-        <h2 class="card-title">Question 2: Simulator Architecture & Tracking</h2>
+        <h2 class="card-title">Question 2: Fire Simulator Architecture & Tracking</h2>
         
+        <!-- Q2(a) CONTEXT IMAGE -->
+        <div class="image-context">
+            <div class="image-caption">Rajah 2: Simulator Latihan Kebakaran</div>
+            <img src="images/q2_fire_simulator.jpg" alt="Rajah 2 Simulator Bomba" class="actual-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div class="search-guide" style="display:none;">
+                <p>📸 SLOT GAMBAR SOALAN</p>
+                <p>Sila crop gambar Rajah 2 dari soalan Past Year dan namakan fail sebagai:</p>
+                <span class="search-query">q2_fire_simulator.jpg</span>
+            </div>
+        </div>
+
         <div class="question-group">
             <div class="question-header">
                 <span>(A.i) Draw the architecture of a virtual environment for this fire training simulator.</span>
                 <span class="marks">[3 Marks]</span>
             </div>
 
-            <img src="" alt="Simulator Architecture Diagram" class="actual-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-            
-            <div class="search-guide" style="display:none;">
-                <p>🔍 Search Google Images for the exact architecture diagram:</p>
-                <span class="search-query">burdea and coiffet VR system architecture five classic components</span>
+            <!-- Q2(a) ANSWER DRAWING -->
+            <div class="image-context" style="border-color: var(--retro-green);">
+                <div class="image-caption" style="color: var(--retro-green);">Ruang Jawapan: Lukisan VR Architecture</div>
+                <img src="images/ans_q2_architecture.jpg" alt="Jawapan Architecture Diagram" class="actual-image" style="border-color: var(--retro-green);" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                
+                <div class="search-guide" style="display:none; border-color: var(--retro-green);">
+                    <p>✏️ SLOT JAWAPAN (GOOGLE SEARCH)</p>
+                    <p>Cari gambar <i>Burdea and Coiffet VR system architecture</i>, namakan fail sebagai:</p>
+                    <span class="search-query" style="color: var(--retro-green);">ans_q2_architecture.jpg</span>
+                </div>
             </div>
         </div>
 
@@ -266,23 +295,34 @@
             </div>
             <div class="answer-box">
                 <ul>
-                    <li><strong>Input Devices:</strong> Responsible for interaction. <em>(Suggestion: Fire extinguisher fitted with trigger sensors).</em></li>
-                    <li><strong>Output Devices:</strong> Responsible for the feeling of immersion. <em>(Suggestion: HMD for visuals, thermal suits for heat).</em></li>
-                    <li><strong>VE Software / Database:</strong> For proper control and synchronization of the environment. <em>(Suggestion: Blender/Maya to build the 3D office layouts).</em></li>
-                    <li><strong>Simulation Engine:</strong> Handles physical simulation, animation, and collision detection. <em>(Suggestion: Unreal Engine using particle systems for smoke/fire).</em></li>
-                    <li><strong>UI Module:</strong> Displays system data or menus. <em>(Suggestion: A 3D gauge showing remaining extinguisher pressure).</em></li>
-                    <li><strong>Tracking System:</strong> Position and orientation tracking devices. <em>(Suggestion: Inside-out tracking to track full body movement/nozzle angle).</em></li>
+                    <li><strong>Input Devices:</strong> Responsible for interaction. <em>(Suggestion: Fire extinguisher fitted with trigger sensors)</em>[cite: 3].</li>
+                    <li><strong>Output Devices:</strong> Responsible for the feeling of immersion. <em>(Suggestion: HMD for visuals, thermal suits for heat)</em>[cite: 3].</li>
+                    <li><strong>VE Software / Database:</strong> For proper control and synchronization of the environment. <em>(Suggestion: Blender/Maya to build the 3D office layouts)</em>[cite: 3].</li>
+                    <li><strong>Simulation Engine:</strong> Handles physical simulation, animation, and collision detection. <em>(Suggestion: Unreal Engine using particle systems for smoke/fire)</em>[cite: 3].</li>
+                    <li><strong>UI Module:</strong> Displays system data or menus. <em>(Suggestion: A 3D gauge showing remaining extinguisher pressure)</em>[cite: 3].</li>
+                    <li><strong>Tracking System:</strong> Position and orientation tracking devices. <em>(Suggestion: Inside-out tracking to track full body movement/nozzle angle)</em>[cite: 3].</li>
                 </ul>
             </div>
         </div>
         
+        <!-- Q2(b) CONTEXT IMAGE -->
+        <div class="image-context">
+            <div class="image-caption">Rajah 3: Teknologi Penjejakan Pemasangan Kereta</div>
+            <img src="images/q2_car_assembly.jpg" alt="Rajah 3 Car Assembly" class="actual-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div class="search-guide" style="display:none;">
+                <p>📸 SLOT GAMBAR SOALAN</p>
+                <p>Sila crop gambar Rajah 3 (Tracking/Car Assembly) dari soalan Past Year dan namakan fail sebagai:</p>
+                <span class="search-query">q2_car_assembly.jpg</span>
+            </div>
+        </div>
+
         <div class="question-group">
             <div class="question-header">
                 <span>(B.i) Suggest ONE (1) suitable motion tracking technology used for car assembly ergonomic analysis.</span>
                 <span class="marks">[3 Marks]</span>
             </div>
             <div class="answer-box">
-                <strong>Position and Orientation Tracking Devices (Optical Trackers).</strong> Menggunakan kamera untuk mengesan titik pergerakan (berdasarkan 6 Darjah Kebebasan / 6DOF).
+                <strong>Position and Orientation Tracking Devices (Optical Trackers)</strong>. Menggunakan sistem berasaskan penanda (*marker-based*) dan kamera infra merah untuk mengesan pergerakan badan pekerja berdasarkan 6 Darjah Kebebasan (6DOF)[cite: 4].
             </div>
         </div>
 
@@ -293,8 +333,8 @@
             </div>
             <div class="answer-box">
                 <ul>
-                    <li><strong>High Spatial Accuracy:</strong> Delivers sub-millimeter tracking accuracy for bodily joints, allowing analysis software to identify high-strain or awkward mechanics that lead to long-term musculoskeletal injury risk.</li>
-                    <li><strong>Biomechanical Software Integration:</strong> Captured movement profiles link into ergonomic grading scales to help optimize factory station design before physical manufacturing line builds begin.</li>
+                    <li><strong>High Spatial Accuracy:</strong> Delivers sub-millimeter tracking accuracy for bodily joints, allowing analysis software to identify high-strain or awkward mechanics that lead to long-term musculoskeletal injury risk[cite: 4].</li>
+                    <li><strong>Biomechanical Software Integration:</strong> Captured movement profiles link into ergonomic grading scales to help optimize factory station design before physical manufacturing line builds begin[cite: 4].</li>
                 </ul>
             </div>
         </div>
@@ -304,6 +344,17 @@
     <div class="card">
         <h2 class="card-title">Question 3: Human Factors & Cyber Sickness</h2>
         
+        <!-- Q3(a) CONTEXT IMAGE -->
+        <div class="image-context">
+            <div class="image-caption">Rajah 4: Bidang Penyelidikan Faktor Manusia</div>
+            <img src="images/q3_human_factor_venn.jpg" alt="Rajah 4 Venn Diagram" class="actual-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div class="search-guide" style="display:none;">
+                <p>📸 SLOT GAMBAR SOALAN</p>
+                <p>Sila crop gambar rajah Venn dari soalan Past Year dan namakan fail sebagai:</p>
+                <span class="search-query">q3_human_factor_venn.jpg</span>
+            </div>
+        </div>
+
         <div class="question-group">
             <div class="question-header">
                 <span>(A) Identify the missing fields within the Human-Factor research area diagram.</span>
@@ -311,8 +362,8 @@
             </div>
             <div class="answer-box">
                 <ul>
-                    <li>Missing Field 1: <strong>Health and Safety</strong>[cite: 3]</li>
-                    <li>Missing Field 2: <strong>System / Interaction Effectiveness</strong>[cite: 3]</li>
+                    <li>Missing Field 1: <strong>Health and Safety</strong></li>
+                    <li>Missing Field 2: <strong>System / Interaction Effectiveness</strong></li>
                 </ul>
             </div>
         </div>
@@ -324,12 +375,12 @@
             </div>
             <div class="answer-box">
                 <ul>
-                    <li>Human factors in a Virtual Environment (VE) is the study of humans and their interaction with the virtual environment[cite: 3].</li>
-                    <li>It focuses on optimizing human-system performance[cite: 3].</li>
-                    <li>It aims to ensure user comfort and minimize health risks like cyber sickness[cite: 3].</li>
+                    <li>VR human factors studies consist of a series of experiments performed under rigorous conditions.</li>
+                    <li>It focuses on determining & measuring the user's performance when interacting with VR technology.</li>
+                    <li>It aims to evaluate VR use safety and assess VR technology usability.</li>
                 </ul>
             </div>
-            <div class="keyword-tag">⭐ Keywords: Human interaction, Optimize performance, Health and Safety</div>
+            <div class="keyword-tag">⭐ Keywords: Measure user performance, Evaluate safety, Assess usability</div>
         </div>
 
         <div class="question-group">
@@ -338,20 +389,36 @@
                 <span class="marks">[10 Marks]</span>
             </div>
 
-            <img src="" alt="VR Human Performance Study Stages" class="actual-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-            
-            <div class="search-guide" style="display:none;">
-                <p>🔍 Search Google Images for the exact flowchart:</p>
-                <span class="search-query">stages involved in virtual reality human performance study flowchart</span>
-                <p style="font-size: 0.9rem; margin-top: 10px;"><em>(Hint: Look for the 5-box flowchart starting with 'Task Analysis' and ending with 'Analysis')</em></p>
-                <br>
-                <ul style="text-align: left; background: #fff; color: #111; padding: 1rem; border-radius: 8px;">
-                    <li><strong>Stage 1:</strong> Task analysis and requirement definition[cite: 3].</li>
-                    <li><strong>Stage 2:</strong> Experimental design and variable selection[cite: 3].</li>
-                    <li><strong>Stage 3:</strong> VR exposure or trial phase[cite: 3].</li>
-                    <li><strong>Stage 4:</strong> Data collection, including objective metrics and subjective questionnaires[cite: 3].</li>
-                    <li><strong>Stage 5:</strong> Data analysis and system evaluation[cite: 3].</li>
+            <!-- Q3(c) ANSWER DRAWING -->
+            <div class="image-context" style="border-color: var(--retro-green);">
+                <div class="image-caption" style="color: var(--retro-green);">Ruang Jawapan: Carta Alir Stages of HP Study</div>
+                <img src="images/ans_q3_hp_stages.jpg" alt="Jawapan Flowchart" class="actual-image" style="border-color: var(--retro-green);" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="search-guide" style="display:none; border-color: var(--retro-green);">
+                    <p>✏️ SLOT JAWAPAN (GOOGLE SEARCH)</p>
+                    <p>Cari carta alir "stages involved in virtual reality human performance", namakan fail sebagai:</p>
+                    <span class="search-query" style="color: var(--retro-green);">ans_q3_hp_stages.jpg</span>
+                </div>
+            </div>
+
+            <div class="answer-box">
+                <ul>
+                    <li><strong>Stage 1:</strong> Determine Focus (Identify research objectives).</li>
+                    <li><strong>Stage 2:</strong> Develop Protocol (Design experimental protocol with rigorous conditions).</li>
+                    <li><strong>Stage 3:</strong> Recruit Subjects (Select appropriate participants).</li>
+                    <li><strong>Stage 4:</strong> Conduct Study (Execute experiment in VR).</li>
+                    <li><strong>Stage 5:</strong> Analyze Data (Process results to draw valid conclusions).</li>
                 </ul>
+            </div>
+        </div>
+
+        <!-- Q3(d) CONTEXT IMAGE -->
+        <div class="image-context">
+            <div class="image-caption">Rajah 5: Cyber sickness model</div>
+            <img src="images/q3_cybersickness_model.jpg" alt="Rajah 5 Cyber Sickness" class="actual-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div class="search-guide" style="display:none;">
+                <p>📸 SLOT GAMBAR SOALAN</p>
+                <p>Sila crop gambar Rajah 5 dari soalan Past Year dan namakan fail sebagai:</p>
+                <span class="search-query">q3_cybersickness_model.jpg</span>
             </div>
         </div>
 
@@ -360,19 +427,14 @@
                 <span>(D) Complete the missing components of the Cyber sickness model.</span>
                 <span class="marks">[10 Marks]</span>
             </div>
-
-            <img src="" alt="Cyber Sickness Model Diagram" class="actual-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
             
-            <div class="search-guide" style="display:none;">
-                <p>🔍 Search Google Images for the exact model:</p>
-                <span class="search-query">cyber sickness model sensory conflict theory visual vestibular diagram</span>
-                <br>
-                <ul style="text-align: left; background: #fff; color: #111; padding: 1rem; border-radius: 8px; margin-top: 10px;">
-                    <li><strong>Input 1:</strong> Visual Input enters the sensory system[cite: 3].</li>
-                    <li><strong>Input 2:</strong> Vestibular Input enters the sensory system[cite: 3].</li>
-                    <li><strong>Process:</strong> These inputs are processed by the Sensory Comparator in the Central Nervous System[cite: 3].</li>
-                    <li><strong>State:</strong> A mismatch creates a Sensory Conflict[cite: 3].</li>
-                    <li><strong>Result:</strong> This conflict leads to Simulation Sickness or Cyber Sickness symptoms[cite: 3].</li>
+            <div class="answer-box">
+                <ul>
+                    <li><strong>Input 1:</strong> Visual Input (Sight).</li>
+                    <li><strong>Input 2:</strong> Vestibular Input (Balance System).</li>
+                    <li><strong>Process:</strong> Processed by the Sensory Comparator in the Central Nervous System.</li>
+                    <li><strong>State:</strong> A mismatch creates a Sensory Conflict.</li>
+                    <li><strong>Result:</strong> Leads to Simulation Sickness (Nausea/Disorientation).</li>
                 </ul>
             </div>
         </div>
@@ -384,19 +446,19 @@
         
         <div class="question-group">
             <div class="question-header">
-                <span>(A & B) Suggest AR tech for historical sites and justify TWO (2) benefits.</span>
+                <span>(A & B) Suggest the most suitable type of AR technology for this tourism context and explain the rationale (benefits).</span>
                 <span class="marks">[7 Marks]</span>
             </div>
             <div class="answer-box">
                 <strong>Suggestion:</strong> 
                 <ul>
-                    <li>Markerless Augmented Reality (specifically Location-based AR or GPS-based AR)[cite: 3].</li>
+                    <li>Markerless Augmented Reality (specifically Location-based AR or GPS-based AR).</li>
                 </ul>
                 <br>
-                <strong>Benefits:</strong>
+                <strong>Rationale (Benefits):</strong>
                 <ul>
-                    <li>It preserves the historical site because no physical markers or QR codes need to be installed on the buildings[cite: 3].</li>
-                    <li>It allows for large-scale outdoor tracking, giving tourists the freedom to explore open areas naturally[cite: 3].</li>
+                    <li>It preserves the historical site because no physical markers or QR codes need to be installed on the buildings.</li>
+                    <li>It allows for large-scale outdoor tracking, giving tourists the freedom to explore open areas naturally.</li>
                 </ul>
             </div>
         </div>
@@ -419,18 +481,18 @@
                     <tbody>
                         <tr>
                             <td><strong>Trigger Method</strong></td>
-                            <td>Marker-based AR requires a physical visual cue like a QR code to trigger the 3D model[cite: 3].</td>
-                            <td>Markerless AR uses GPS, compass, or camera sensors to map the real-world environment[cite: 3].</td>
+                            <td>Requires a physical visual cue like a QR code to trigger the 3D model.</td>
+                            <td>Uses GPS, compass, or camera sensors to map the real-world environment.</td>
                         </tr>
                         <tr>
                             <td><strong>Operational Scale</strong></td>
-                            <td>Marker-based AR is limited to the camera's close line-of-sight to the marker[cite: 3].</td>
-                            <td>Markerless AR can be scaled to large outdoor environments seamlessly[cite: 3].</td>
+                            <td>Limited to the camera's close line-of-sight to the marker.</td>
+                            <td>Can be scaled to large outdoor environments seamlessly.</td>
                         </tr>
                         <tr>
                             <td><strong>Example</strong></td>
-                            <td>Marker-based is used for scanning a museum ticket to see a 3D artifact[cite: 3].</td>
-                            <td>Markerless is used for overlaying a historical building reconstruction over actual ruins using GPS[cite: 3].</td>
+                            <td>Scanning a museum ticket to see a 3D artifact.</td>
+                            <td>Overlaying a historical building reconstruction over actual ruins using GPS.</td>
                         </tr>
                     </tbody>
                 </table>
@@ -444,9 +506,9 @@
             </div>
             <div class="answer-box">
                 <ul>
-                    <li><strong>Tourism:</strong> HoloLens can overlay interactive historical figures and audio guides directly into the user's field of view while walking through a heritage site[cite: 3].</li>
-                    <li><strong>Education:</strong> Students can interact with complex 3D holographic models, such as human anatomy or solar systems, allowing hands-on experiential learning without physical props[cite: 3].</li>
-                    <li><strong>Engineering:</strong> Technicians can view 3D blueprints and step-by-step repair instructions overlaid onto physical machinery, allowing for hands-free maintenance[cite: 3].</li>
+                    <li><strong>Tourism:</strong> HoloLens can overlay interactive historical figures and audio guides directly into the user's field of view while walking through a heritage site.</li>
+                    <li><strong>Education:</strong> Students can interact with complex 3D holographic models, such as human anatomy or solar systems, allowing hands-on experiential learning without physical props.</li>
+                    <li><strong>Engineering:</strong> Technicians can view 3D blueprints and step-by-step repair instructions overlaid onto physical machinery, allowing for hands-free maintenance.</li>
                 </ul>
             </div>
         </div>
