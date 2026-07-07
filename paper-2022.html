@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BITM 3223 - VR 2022/2023 Schema!</title>
-    <!-- Classic Cartoon Fonts -->
+    <title>BITM 3223 - VR Exam Master Kit (2022/2023)!</title>
     <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -93,7 +92,7 @@
             font-size: 1.05rem; font-weight: 600; background-color: #fff; padding: 1.5rem;
             border: 3px solid var(--ink-black); border-radius: 10px; margin-bottom: 1rem;
         }
-        .answer-box ul { margin-left: 1.5rem; margin-top: 0.5rem; }
+        .answer-box ul, .answer-box ol { margin-left: 1.5rem; margin-top: 0.5rem; }
         .answer-box li { margin-bottom: 0.5rem; }
         .answer-box strong { color: var(--retro-red); font-weight: 900; }
 
@@ -128,14 +127,40 @@
             border-radius: 8px; margin-top: 0.5rem;
         }
 
-        /* Custom Table */
+        /* Custom Table & Mobile Wrapper */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin: 1.5rem 0;
+            padding-bottom: 0.5rem;
+        }
         table {
-            width: 100%; border-collapse: collapse; margin: 1.5rem 0; background-color: #fff;
+            width: 100%; min-width: 600px; border-collapse: collapse; background-color: #fff;
             border: 4px solid var(--ink-black); border-radius: 10px; overflow: hidden; box-shadow: 5px 5px 0px var(--ink-black);
         }
         th, td { padding: 1rem; text-align: left; border: 3px solid var(--ink-black); }
         th { background-color: var(--retro-green); color: #fff; font-family: 'Bangers', cursive; font-size: 1.4rem; letter-spacing: 1px; }
         td { font-weight: 600; }
+
+        /* Mobile Responsiveness Rules */
+        @media (max-width: 768px) {
+            body { padding: 1.5rem 1rem; }
+            header { padding: 2rem 1rem; margin-bottom: 3rem; border-width: 4px; box-shadow: 8px 8px 0px var(--ink-black); }
+            header h1 { font-size: 2.8rem; }
+            header p { font-size: 1.1rem; }
+            .card { padding: 1.5rem; margin-bottom: 2.5rem; border-width: 4px; box-shadow: 6px 6px 0px var(--ink-black); }
+            .card::before { width: 40px; height: 18px; top: -10px; left: 15px; }
+            .card-title { font-size: 1.8rem; margin-bottom: 1.5rem; }
+            .question-group { padding: 1rem; border-width: 2px; }
+            .question-header { flex-direction: column; gap: 0.8rem; }
+            .marks { align-self: flex-start; transform: rotate(0deg); }
+            .answer-box { padding: 1rem; font-size: 1rem; }
+            .search-guide { padding: 1.5rem 1rem; }
+            .search-query { font-size: 1rem; word-break: break-all; }
+            .image-context { padding: 0.8rem; }
+            .image-caption { font-size: 1rem; }
+        }
     </style>
 </head>
 <body>
@@ -143,14 +168,12 @@
 <div class="container">
     <header>
         <h1>Virtual Reality<br>Technology</h1>
-        <p>BITM 3223 • Past Year Schema (2022/2023)</p>
+        <p>BITM 3223 • Complete Final Exam Schema (2022/2023)</p>
     </header>
 
-    <!-- QUESTION 1 -->
     <div class="card">
         <h2 class="card-title">Question 1: VR Environment (Haptics)</h2>
         
-        <!-- Q1 CONTEXT IMAGE -->
         <div class="image-context">
             <div class="image-caption">Rajah 1: Persekitaran Realiti Maya</div>
             <img src="images/q1_vr_environment.jpg" alt="Rajah 1 VR Environment" class="actual-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
@@ -195,7 +218,6 @@
         </div>
     </div>
 
-    <!-- QUESTION 2 -->
     <div class="card">
         <h2 class="card-title">Question 2: Degree of Freedom (DoF)</h2>
         
@@ -227,27 +249,30 @@
                 <span>(C) Provide TWO (2) advantages and TWO (2) disadvantages for each of 3DoF and 6DoF.</span>
                 <span class="marks">[8 Marks]</span>
             </div>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Type</th>
-                        <th>Advantages</th>
-                        <th>Disadvantages</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>3DoF</strong></td>
-                        <td>1. Cheaper and more accessible hardware.<br>2. Requires minimal physical space to play.</td>
-                        <td>1. Lower level of immersion.<br>2. Can cause motion sickness if the user tries to lean or walk.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>6DoF</strong></td>
-                        <td>1. Highly immersive and realistic experience.<br>2. Reduces sensory conflict (less motion sickness).</td>
-                        <td>1. Hardware is typically more expensive.<br>2. Requires a larger, cleared physical room-scale space.</td>
-                    </tr>
-                </tbody>
-            </table>
+            
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Type</th>
+                            <th>Advantages</th>
+                            <th>Disadvantages</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>3DoF</strong></td>
+                            <td>1. Cheaper and more accessible hardware.<br>2. Requires minimal physical space to play.</td>
+                            <td>1. Lower level of immersion.<br>2. Can cause motion sickness if the user tries to lean or walk physically.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>6DoF</strong></td>
+                            <td>1. Highly immersive and realistic experience.<br>2. Reduces sensory conflict (less motion sickness).</td>
+                            <td>1. Hardware is typically more expensive.<br>2. Requires a larger, cleared physical room-scale space.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
 
         <div class="question-group">
@@ -287,11 +312,9 @@
         </div>
     </div>
 
-    <!-- QUESTION 3 -->
     <div class="card">
         <h2 class="card-title">Question 3: Dynamic Bus Simulator</h2>
 
-        <!-- Q3 CONTEXT IMAGE -->
         <div class="image-context">
             <div class="image-caption">Rajah 2: Simulator Bas Dinamik RapidKL</div>
             <img src="images/q3_bus_simulator.jpg" alt="Rajah 2 Bus Simulator" class="actual-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
@@ -358,7 +381,6 @@
         </div>
     </div>
 
-    <!-- QUESTION 4 -->
     <div class="card">
         <h2 class="card-title">Question 4: Motion Capture Tracking</h2>
         
@@ -382,11 +404,9 @@
         </div>
     </div>
 
-    <!-- QUESTION 5 -->
     <div class="card">
         <h2 class="card-title">Question 5: Cyber Sickness Model</h2>
 
-        <!-- Q5 CONTEXT IMAGE -->
         <div class="image-context">
             <div class="image-caption">Rajah 3: Model Penyakit Siber (Soalan)</div>
             <img src="images/q5_cybersickness_question.jpg" alt="Rajah 3 Cyber Sickness" class="actual-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
@@ -403,7 +423,6 @@
                 <span class="marks">[10 Marks]</span>
             </div>
 
-            <!-- Q5 ANSWER DRAWING -->
             <div class="image-context" style="border-color: var(--retro-green);">
                 <div class="image-caption" style="color: var(--retro-green);">Ruang Jawapan: Model Penyakit Siber</div>
                 <img src="images/ans_q5_cybersickness.jpg" alt="Jawapan Cyber Sickness" class="actual-image" style="border-color: var(--retro-green);" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
@@ -413,10 +432,19 @@
                     <span class="search-query" style="color: var(--retro-green);">ans_q5_cybersickness.jpg</span>
                 </div>
             </div>
+
+            <div class="answer-box">
+                <ul>
+                    <li><strong>Box 1 (Bottom Left):</strong> Vestibular Input (Balance System).</li>
+                    <li><strong>Box 2 (Top Left):</strong> Visual Input.</li>
+                    <li><strong>Box 3 (Center):</strong> Sensory Comparator (Central Nervous System).</li>
+                    <li><strong>Box 4 (Top Right):</strong> Sensory Conflict.</li>
+                    <li><strong>Box 5 (Bottom Right):</strong> Symptoms (Nausea, disorientation, etc.).</li>
+                </ul>
+            </div>
         </div>
     </div>
 
-    <!-- QUESTION 6 -->
     <div class="card">
         <h2 class="card-title">Question 6: Virtuality Continuum & MR</h2>
 
@@ -426,7 +454,6 @@
                 <span class="marks">[10 Marks]</span>
             </div>
 
-            <!-- Q6(a) ANSWER DRAWING -->
             <div class="image-context" style="border-color: var(--retro-green);">
                 <div class="image-caption" style="color: var(--retro-green);">Ruang Jawapan: Milgram's Virtuality Continuum</div>
                 <img src="images/ans_q6_virtuality_continuum.jpg" alt="Jawapan Virtuality Continuum" class="actual-image" style="border-color: var(--retro-green);" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
